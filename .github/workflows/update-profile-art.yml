@@ -1,0 +1,38 @@
+name: Update profile art
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-contributions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: python -m pip install -r scripts/requirements.txt
+
+      - name: Fetch contribution data
+        run: python scripts/fetch_contributions.py
+        env:
+          GH_PROFILE_USER: Mjaswanth2005
+
+      - name: Render profile cards
+        run: python scripts/render_cards.py
+
+      - name: Commit refreshed graph
+        uses: stefanzweifel/git-auto-commit-action@v7.2.1
+        with:
+          commit_message: "chore: refresh profile cards [skip ci]"
+          file_pattern: "data/contributions.json cards/*.svg"
