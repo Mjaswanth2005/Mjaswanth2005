@@ -11,5 +11,5 @@
 </div>
 
 <p align="center">
-<a href="https://github.com/Mjaswanth2005?tab=repositories">all repositories</a> &nbsp;/&nbsp; <a href="https://github.com/Mjaswanth2005/Portfolio">portfolio source</a>
+<a href="https://ieeexplore.ieee.org/document/11467430">IEEE research paper</a> &nbsp;/&nbsp; <a href="https://github.com/Mjaswanth2005?tab=repositories">all repositories</a> &nbsp;/&nbsp; <a href="https://github.com/Mjaswanth2005/Portfolio">portfolio source</a>
 </p>
