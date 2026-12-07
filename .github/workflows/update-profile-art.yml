@@ -31,8 +31,11 @@ jobs:
       - name: Render profile cards
         run: python scripts/render_cards.py
 
+      - name: Bust GitHub's image cache
+        run: sed -i -E "s#(\./cards/[a-z0-9-]+\.svg)(\?v=[0-9]+)?#\1?v=$(date +%s)#g" README.md
+
       - name: Commit refreshed graph
         uses: stefanzweifel/git-auto-commit-action@v7.2.1
         with:
           commit_message: "chore: refresh profile cards [skip ci]"
-          file_pattern: "data/contributions.json cards/*.svg"
+          file_pattern: "data/contributions.json cards/*.svg README.md"
