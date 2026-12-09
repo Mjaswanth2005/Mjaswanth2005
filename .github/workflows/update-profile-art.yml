@@ -31,11 +31,25 @@ jobs:
       - name: Render profile cards
         run: python scripts/render_cards.py
 
-      - name: Bust GitHub's image cache
-        run: sed -i -E "s#(\./cards/[a-z0-9-]+\.svg)(\?v=[0-9]+)?#\1?v=$(date +%s)#g" README.md
-
-      - name: Commit refreshed graph
+      - name: Commit refreshed cards
+        id: cards
         uses: stefanzweifel/git-auto-commit-action@v7.2.1
         with:
           commit_message: "chore: refresh profile cards [skip ci]"
-          file_pattern: "data/contributions.json cards/*.svg README.md"
+          file_pattern: "data/contributions.json cards/*.svg"
+
+      # GitHub's image proxy keeps whatever it first receives for an address, and its
+      # file server can lag a few minutes behind main. Pointing the README at the exact
+      # commit that holds the new cards means the address always returns the new cards.
+      - name: Point README images at the new cards
+        if: steps.cards.outputs.changes_detected == 'true'
+        run: |
+          base="https://raw.githubusercontent.com/${{ github.repository }}/${{ steps.cards.outputs.commit_hash }}/cards"
+          sed -i -E "s#(\./cards|https://raw\.githubusercontent\.com/[^/\"]+/[^/\"]+/[0-9a-f]{40}/cards)/([a-z0-9-]+\.svg)(\?v=[0-9]+)?#${base}/\2#g" README.md
+
+      - name: Commit README
+        if: steps.cards.outputs.changes_detected == 'true'
+        uses: stefanzweifel/git-auto-commit-action@v7.2.1
+        with:
+          commit_message: "chore: point README at refreshed cards [skip ci]"
+          file_pattern: "README.md"
