@@ -19,20 +19,20 @@ NAME = ("M.", "Jaswanth")
 INTRO = ["I build AI tools and full-stack apps,", "and I learn by shipping them."]
 FOOT = "github.com/Mjaswanth2005"
 TILES = [  # file, label, big, italic word, blurb lines
-    ("build", "BUILD", "6", "projects",
-     ["Belief Ledger, Canvas Club, RollCall,", "fashion search, MCP and election data."]),
-    ("data", "DATA", "234", "seats",
-     ["Tamil Nadu 2026 election results,", "compared constituency by constituency."]),
-    ("learn", "LEARN", "Agentic", "AI",
-     ["Studying generative and agentic AI,", "with Python as my main language."]),
+    ("build", "SYSTEMS", "C++17", "solver",
+     ["Thermal FEA, multicore benchmarks", "and backprop, built in native C++."]),
+    ("data", "DATA", "163", "flipped",
+     ["Tamil Nadu 2021 vs 2026: 163 of", "234 seats changed winning party."]),
+    ("learn", "SEARCH", "Fashion", "search",
+     ["Finds 'red tie, white shirt', not the", "colours swapped, via OWL-ViT + CLIP."]),
 ]
 REPOS = [  # repo, title, description lines, language
+    ("twiggy-genie", "Twiggy Genie",
+     ["Order food from any AI assistant", "over MCP, with safety rules in code."], "Next.js + MCP"),
+    ("standoff", "Standoff",
+     ["A voice-first game for practising", "a better price, rent or salary."], "Python + Next.js"),
     ("Belief-Ledger", "Belief Ledger",
      ["Tracks what you believe, why you", "believe it, and how it changes."], "FastAPI + React"),
-    ("Collabarative_drawing", "Canvas Club",
-     ["A real-time drawing canvas that", "everyone in a room shares."], "TypeScript"),
-    ("Glance-project", "Fashion Retrieval",
-     ["Search fashion images by describing", "the outfit and the setting."], "Python"),
 ]
 
 # ---------------------------- STYLE (colours from the reference profile) -----
